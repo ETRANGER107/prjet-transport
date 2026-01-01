@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiouFY-TS | Transport Professionnel Sénégal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root { --blue-deep: #0f172a; }
+        body { background: var(--blue-deep); scroll-behavior: smooth; color: white; overflow-x: hidden; }
+        
+        .hero-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80');
+            background-size: cover; background-position: center; min-height: 95vh; display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .seat { transition: all 0.2s; cursor: pointer; border: 1px solid rgba(255,255,255,0.05); }
+        .seat.selected { background-color: #fbbf24 !important; color: black; transform: scale(1.1); box-shadow: 0 0 15px #fbbf24; }
+        .seat.occupied { background-color: #ef4444 !important; cursor: not-allowed; opacity: 0.5; }
+        
+        .whatsapp-btn {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 30px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 1000; transition: transform 0.3s;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <a href="https://wa.me/221770000000" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav class="fixed w-full z-[100] border-b border-white/5 bg-slate-900/60 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-2xl font-black text-yellow-500 tracking-tighter cursor-pointer" onclick="location.reload()">DIOUFY-TS</span>
+            <div class="hidden md:flex items-center gap-8 font-bold text-[10px] uppercase tracking-widest">
+                <a href="#" class="hover:text-yellow-500">Accueil</a>
+                <a href="#services" class="hover:text-yellow-500">Services</a>
+                <button onclick="focusRecherche()" class="bg-blue-600/20 text-blue-400 px-4 py-2 rounded-full border border-blue-600/30">RÉSERVATION</button>
+                <button onclick="toggleAdmin()" class="bg-yellow-500 text-black px-4 py-2 rounded-full">ADMIN</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center px-6">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-5xl md:text-8xl font-black mb-6 uppercase tracking-tighter">Le Sénégal en <br><span class="text-yellow-500">Mouvement</span></h1>
+            
+            <div class="max-w-3xl mx-auto glass p-6 rounded-3xl mb-10">
+                <h3 class="text-yellow-500 text-[10px] font-black uppercase tracking-[0.4em] mb-2">À Propos de Nous</h3>
+                <p class="text-slate-200 text-sm md:text-base leading-relaxed italic">
+                    "Bienvenue chez DIOUFY-TS. Excellence, Ponctualité, Sécurité."
+                </p>
+            </div>
+
+            <div id="search-bar" class="max-w-5xl mx-auto bg-white rounded-2xl md:rounded-full p-2 shadow-2xl flex flex-col md:flex-row gap-2 transition-all duration-500">
+                <div class="flex items-center w-full px-6 py-2 border-b md:border-b-0 md:border-r border-slate-100">
+                    <i class="fas fa-map-marker-alt text-blue-600 mr-3"></i>
+                    <select id="depart" onchange="verrouillerTrajet()" class="w-full text-slate-800 font-bold outline-none bg-transparent">
+                        <option value="" disabled selected>Départ</option>
+                        <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option><option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option><option>Kolda</option><option>Matam</option><option>Fatick</option><option>Louga</option><option>Kédougou</option><option>Kaffrine</option><option>Sédhiou</option>
+                    </select>
+                </div>
+                <div class="flex items-center w-full px-6 py-2 border-b md:border-b-0 md:border-r border-slate-100">
+                    <i class="fas fa-location-arrow text-emerald-600 mr-3"></i>
+                    <select id="destination" onchange="verrouillerTrajet()" class="w-full text-slate-800 font-bold outline-none bg-transparent">
+                        <option value="" disabled selected>Destination</option>
+                        <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option><option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option><option>Kolda</option><option>Matam</option><option>Fatick</option><option>Louga</option><option>Kédougou</option><option>Kaffrine</option><option>Sédhiou</option>
+                    </select>
+                </div>
+                <button onclick="demarrerBooking()" class="bg-blue-600 px-12 py-4 rounded-xl md:rounded-full font-black text-white hover:bg-blue-700 transition uppercase shadow-lg">Rechercher</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="container mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="glass p-10 rounded-[2rem]"><i class="fas fa-snowflake text-4xl text-blue-400 mb-6"></i><h4 class="font-bold uppercase">Climatisation</h4></div>
+            <div class="glass p-10 rounded-[2rem]"><i class="fas fa-wifi text-4xl text-yellow-500 mb-6"></i><h4 class="font-bold uppercase">Wi-Fi Gratuit</h4></div>
+            <div class="glass p-10 rounded-[2rem]"><i class="fas fa-shield-alt text-4xl text-emerald-400 mb-6"></i><h4 class="font-bold uppercase">Sécurité GPS</h4></div>
+        </div>
+    </section>
+
+    <section id="booking-section" class="container mx-auto px-6 py-20 hidden border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4 glass rounded-[2.5rem] p-8 text-center">
+                <h3 class="font-black text-yellow-500 uppercase text-xs mb-8">Plan du Bus</h3>
+                <div id="bus-grid" class="grid grid-cols-5 gap-2 bg-slate-900/50 p-6 rounded-3xl border border-white/5"></div>
+            </div>
+            <div class="lg:col-span-4 space-y-6">
+                <div class="glass rounded-[2.5rem] p-8">
+                    <h3 class="font-black text-yellow-500 uppercase text-xs mb-6">Infos Passager</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <input type="text" id="prenom" placeholder="Prénom" class="w-full p-4 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-yellow-500">
+                        <input type="text" id="nom" placeholder="Nom" class="w-full p-4 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-yellow-500">
+                    </div>
+                    <input type="text" id="cin" maxlength="17" placeholder="CIN (17 chiffres)" class="w-full p-4 bg-white/5 border border-white/10 rounded-xl outline-none focus:border-yellow-500">
+                </div>
+                <div class="glass rounded-[2.5rem] p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <div><p class="text-[10px] opacity-40 uppercase">Siège</p><p id="seat-tag" class="text-3xl font-black text-yellow-500">--</p></div>
+                        <div class="text-right"><p class="text-[10px] opacity-40 uppercase">Prix</p><p class="text-2xl font-black text-emerald-400">5 000 FCFA</p></div>
+                    </div>
+                    <button onclick="ouvrirPaiement()" class="w-full bg-emerald-600 py-5 rounded-2xl font-black uppercase shadow-xl hover:bg-emerald-500 transition">Réserver via Wave</button>
+                </div>
+            </div>
+            <div id="admin-view" class="lg:col-span-4 glass rounded-[2.5rem] p-8">
+                <h3 class="font-black text-yellow-500 text-xs uppercase mb-6">Liste des Réservations</h3>
+                <div id="admin-list" class="space-y-3 max-h-[450px] overflow-y-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="payment-modal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-[500] p-4">
+        <div class="bg-white text-slate-900 rounded-[2.5rem] p-10 w-full max-w-sm text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Wave_Logo.png" class="h-8 mx-auto mb-6">
+            <input type="tel" id="pay-phone" maxlength="9" placeholder="7x xxx xx xx" class="w-full p-4 border-2 rounded-2xl mb-8 text-center text-3xl font-black outline-none focus:border-blue-500">
+            <button onclick="validerPaiementReel()" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black">VALIDER</button>
+        </div>
+    </div>
+
+    <div id="ticket-modal" class="hidden fixed inset-0 bg-black/98 flex items-center justify-center z-[600] p-4 text-slate-900">
+        <div class="w-full max-w-sm">
+            <div id="ticket-to-print" class="bg-white rounded-3xl overflow-hidden p-8 shadow-2xl">
+                <div class="flex justify-between items-center border-b pb-4 mb-6">
+                    <h2 class="font-black italic">DIOUFY-TS</h2>
+                    <span id="t-siege" class="text-4xl font-black text-blue-600"></span>
+                </div>
+                <div class="space-y-4">
+                    <div><p class="text-[9px] opacity-40 uppercase">Passager</p><p id="t-nom" class="font-black text-lg"></p></div>
+                    <div><p class="text-[9px] opacity-40 uppercase">Trajet</p><p id="t-trajet" class="font-bold text-sm text-slate-600"></p></div>
+                    <p id="t-cin" class="text-[10px] font-mono opacity-40 text-center"></p>
+                </div>
+            </div>
+            <button onclick="telechargerPDF()" class="w-full bg-emerald-600 text-white py-5 mt-6 rounded-2xl font-black uppercase shadow-lg">Télécharger PDF</button>
+            
+            <button onclick="fermerEtRetour()" class="w-full bg-yellow-500 text-black py-4 mt-3 rounded-2xl font-black uppercase tracking-widest hover:bg-yellow-400 transition">Terminer & Retour</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedSeat = null;
+        let reservations = JSON.parse(localStorage.getItem('dfy_final_v16')) || [];
+
+        function verrouillerTrajet() {
+            const dep = document.getElementById('depart');
+            const dest = document.getElementById('destination');
+            for(let opt of dest.options) opt.disabled = (opt.value === dep.value);
+        }
+
+        function focusRecherche() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const sb = document.getElementById('search-bar');
+            sb.classList.add('ring-4', 'ring-blue-500');
+            setTimeout(() => sb.classList.remove('ring-4', 'ring-blue-500'), 2000);
+        }
+
+        function demarrerBooking() {
+            if(!document.getElementById('depart').value || !document.getElementById('destination').value) return alert("❌ Choisissez un trajet");
+            document.getElementById('booking-section').classList.remove('hidden');
+            initBus();
+            window.scrollTo({ top: document.getElementById('booking-section').offsetTop - 80, behavior: 'smooth' });
+        }
+
+        function toggleAdmin() {
+            document.getElementById('booking-section').classList.remove('hidden');
+            initBus();
+            document.getElementById('admin-view').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function initBus() {
+            const grid = document.getElementById('bus-grid');
+            grid.innerHTML = "";
+            let sNum = 1;
+            for(let i=0; i<60; i++) {
+                const cell = document.createElement('div');
+                if(i % 5 === 2) { cell.className = "aisle h-10"; }
+                else {
+                    const current = sNum++;
+                    const taken = reservations.find(r => r.seat == current);
+                    cell.className = `seat h-10 rounded-lg flex items-center justify-center text-[10px] font-bold ${taken ? 'occupied' : 'bg-white/10 hover:bg-white/20'}`;
+                    cell.innerText = current;
+                    if(!taken) cell.onclick = () => {
+                        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+                        cell.classList.add('selected');
+                        selectedSeat = current;
+                        document.getElementById('seat-tag').innerText = current;
+                    };
+                }
+                grid.appendChild(cell);
+            }
+            updateAdminList();
+        }
+
+        function updateAdminList() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = reservations.map(r => `<div class="p-3 bg-white/5 rounded-xl flex justify-between items-center text-[10px] font-bold uppercase mb-1"><span>${r.passager}</span><span class="text-yellow-500">#${r.seat}</span></div>`).join('');
+        }
+
+        function ouvrirPaiement() {
+            if(!selectedSeat || document.getElementById('cin').value.length !== 17) return alert("❌ Infos incomplètes (CIN 17 chiffres).");
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function validerPaiementReel() {
+            const phone = document.getElementById('pay-phone').value;
+            if(phone.length !== 9) return alert("❌ Numéro Wave 9 chiffres.");
+            const res = {
+                seat: selectedSeat,
+                passager: document.getElementById('prenom').value + " " + document.getElementById('nom').value,
+                cin: document.getElementById('cin').value,
+                trajet: document.getElementById('depart').value + " → " + document.getElementById('destination').value
+            };
+            reservations.push(res);
+            localStorage.setItem('dfy_final_v16', JSON.stringify(reservations));
+            document.getElementById('payment-modal').classList.add('hidden');
+            document.getElementById('t-nom').innerText = res.passager;
+            document.getElementById('t-siege').innerText = res.seat;
+            document.getElementById('t-trajet').innerText = res.trajet;
+            document.getElementById('t-cin').innerText = "CIN: " + res.cin;
+            document.getElementById('ticket-modal').classList.remove('hidden');
+        }
+
+        function telechargerPDF() {
+            html2pdf().from(document.getElementById('ticket-to-print')).set({margin: 10, filename: 'Billet_DIOUFY.pdf'}).save();
+        }
+
+        // --- FONCTION RETOUR ---
+        function fermerEtRetour() {
+            // Cacher la modale du ticket
+            document.getElementById('ticket-modal').classList.add('hidden');
+            // Cacher la section booking pour revenir à l'accueil proprement
+            document.getElementById('booking-section').classList.add('hidden');
+            // Réinitialiser les champs pour le prochain client
+            document.getElementById('prenom').value = "";
+            document.getElementById('nom').value = "";
+            document.getElementById('cin').value = "";
+            document.getElementById('seat-tag').innerText = "--";
+            selectedSeat = null;
+            // Remonter à l'accueil
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

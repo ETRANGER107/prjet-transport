@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Services | Dioufy-TS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --blue-deep: #0f172a; --blue-accent: #1e293b; }
+        .hero-gradient { background: radial-gradient(circle at top right, var(--blue-accent) 0%, var(--blue-deep) 100%); background-attachment: fixed; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .light-mode { background: #f1f5f9 !important; color: #1e293b !important; }
+        .light-mode .glass { background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="hero-gradient text-white font-sans min-h-screen transition-colors duration-500">
+    <nav class="container mx-auto px-6 py-6 flex justify-between items-center relative z-[100]">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl font-black tracking-tighter text-yellow-500">DIOUFY<span class="text-white nav-text">-TS</span></span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleTheme()" class="glass w-10 h-10 rounded-full flex items-center justify-center">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+            <a href="index.html" class="bg-blue-600 px-6 py-2 rounded-full text-xs font-bold shadow-lg">Accueil</a>
+        </div>
+    </nav>
+
+    <header class="container mx-auto px-6 py-8 md:py-12 text-center">
+        <h1 class="text-3xl md:text-5xl font-black mb-4">Nos Services Experts</h1>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">Solutions de mobilité intelligente pour le Sénégal.</p>
+    </header>
+
+    <main class="container mx-auto px-6 pb-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass rounded-[2rem] md:rounded-[2.5rem] p-8 flex flex-col items-center text-center group hover:border-yellow-500 transition-all duration-300">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-yellow-500/10 rounded-3xl flex items-center justify-center mb-6">
+                <i class="fas fa-bus-alt text-2xl md:text-3xl text-yellow-500"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold mb-4">Transport Interurbain</h3>
+            <p class="text-sm text-slate-400 mb-8 leading-relaxed">Voyagez confortablement entre les régions du Sénégal.</p>
+            <ul class="text-xs space-y-3 mb-8 text-left w-full border-t border-white/10 pt-6">
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Wifi à bord & Prises USB</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Suivi GPS en temps réel</li>
+            </ul>
+            <a href="index.html" class="mt-auto w-full bg-white/5 hover:bg-yellow-500 py-3 rounded-2xl font-bold text-xs transition">Réserver un billet</a>
+        </div>
+
+        <div class="glass rounded-[2rem] md:rounded-[2.5rem] p-8 flex flex-col items-center text-center group hover:border-blue-500 transition-all duration-300 shadow-2xl">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500/10 rounded-3xl flex items-center justify-center mb-6">
+                <i class="fas fa-car-side text-2xl md:text-3xl text-blue-500"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold mb-4">Location & Privatisation</h3>
+            <p class="text-sm text-slate-400 mb-8 leading-relaxed">Bus pour vos événements ou véhicules VIP.</p>
+            <ul class="text-xs space-y-3 mb-8 text-left w-full border-t border-white/10 pt-6">
+                <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Chauffeurs certifiés</li>
+                <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Assistance 24h/7j</li>
+            </ul>
+            <button onclick="openRentalModal()" class="mt-auto w-full bg-blue-600 py-3 rounded-2xl font-bold text-xs shadow-lg">Demander un devis</button>
+        </div>
+
+        <div class="glass rounded-[2rem] md:rounded-[2.5rem] p-8 flex flex-col items-center text-center group hover:border-emerald-500 transition-all duration-300">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-emerald-500/10 rounded-3xl flex items-center justify-center mb-6">
+                <i class="fas fa-box-open text-2xl md:text-3xl text-emerald-500"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold mb-4">Expédition de Colis</h3>
+            <p class="text-sm text-slate-400 mb-8 leading-relaxed">Envoyez vos marchandises partout avec traçabilité.</p>
+            <ul class="text-xs space-y-3 mb-8 text-left w-full border-t border-white/10 pt-6">
+                <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i> Livraison express</li>
+                <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i> Notification de réception</li>
+            </ul>
+            <button class="mt-auto w-full bg-white/5 hover:bg-emerald-500 py-3 rounded-2xl font-bold text-xs transition">Suivre un colis</button>
+        </div>
+    </main>
+
+    <div id="rental-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-[200]">
+        <div class="bg-white text-slate-900 p-6 md:p-8 rounded-[2rem] w-full max-w-lg relative">
+            <button onclick="closeRentalModal()" class="absolute top-4 right-6 text-2xl font-bold text-slate-400">&times;</button>
+            <h2 class="text-xl md:text-2xl font-black mb-6">Demande de Location</h2>
+            <form class="space-y-4">
+                <input type="text" placeholder="Nom complet" class="p-3 border rounded-xl w-full text-sm">
+                <input type="text" placeholder="Téléphone" class="p-3 border rounded-xl w-full text-sm">
+                <select class="p-3 border rounded-xl w-full text-sm">
+                    <option>Minibus (15 places)</option>
+                    <option>Autocar (45 places)</option>
+                </select>
+                <textarea placeholder="Détails..." class="p-3 border rounded-xl w-full h-24 text-sm"></textarea>
+                <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold">Envoyer</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById("theme-icon");
+            body.classList.toggle("light-mode");
+            const isLight = body.classList.contains("light-mode");
+            icon.className = isLight ? "fas fa-sun" : "fas fa-moon";
+            localStorage.setItem("dfy_theme", isLight ? "light" : "dark");
+        }
+        function openRentalModal() { document.getElementById("rental-modal").classList.remove("hidden"); }
+        function closeRentalModal() { document.getElementById("rental-modal").classList.add("hidden"); }
+        
+        if (localStorage.getItem("dfy_theme") === "light") {
+            document.body.classList.add("light-mode");
+            document.getElementById("theme-icon").className = "fas fa-sun";
+        }
+    </script>
+</body>
+</html>
